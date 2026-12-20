@@ -14,21 +14,91 @@ const STORAGE_AVAILABLE = checkStorageAvailable();
 function sampleData() {
   return {
     subjects: [
-      { id: 's1', name: 'الرياضيات للمعلمين', icon: '➗', color: '#2563eb', classesPerWeek: 3, absences: [],
+      {
+        id: 's_tut',
+        name: '🎓 الكلاس التعليمي',
+        icon: '🎓',
+        color: '#0891b2',
+        classesPerWeek: 3,
+        absences: [],
         content: [
-          { id: 'c1', title: 'مقدمة في المنهج', type: 'lecture', date: null, done: false, template: 'scientific',
-            subtasks: SUBTASK_TEMPLATES.scientific.subtasks.map(t => ({ id: uid('st'), text: t, done: false })),
-            files: [], notes: '' }
-        ] },
-      { id: 's2', name: 'الكيمستري', icon: '⚗️', color: '#16a34a', classesPerWeek: 3, absences: [], content: [] },
-      { id: 's3', name: 'أسس التربية', icon: '📚', color: '#f59e0b', classesPerWeek: 2, absences: [], content: [] },
-      { id: 's4', name: 'نمو وتطور الطفل', icon: '🧒', color: '#8b5cf6', classesPerWeek: 2, absences: [], content: [] }
+          {
+            id: 'c_tut1',
+            title: 'المحاضرة 1: تعرّف على لوحة الدراسة',
+            type: 'lecture',
+            date: null,
+            done: false,
+            template: 'scientific',
+            subtasks: [
+              { id: uid('st'), text: 'أضف مادة جديدة من زر «+ إضافة مادة جديدة» في القائمة الجانبية', done: false },
+              { id: uid('st'), text: 'أضف محتوى جديداً من تبويب «📚 محتوى المقرر»', done: false },
+              { id: uid('st'), text: 'أرفق ملفاً أو اكتب ملاحظة', done: false }
+            ],
+            files: [],
+            notes: 'هذه مادة تجريبية يمكنك حذفها لاحقاً.'
+          },
+          {
+            id: 'c_tut2',
+            title: 'المحاضرة 2: إدارة التقييمات والغياب',
+            type: 'lecture',
+            date: null,
+            done: false,
+            template: 'scientific',
+            subtasks: [
+              { id: uid('st'), text: 'أضف تقييماً من تبويب «📋 التقييمات»', done: false },
+              { id: uid('st'), text: 'أكمل مراحل التقييم', done: false },
+              { id: uid('st'), text: 'سجّل غياباً من لوحة الحضور أعلى صفحة المادة', done: false }
+            ],
+            files: [],
+            notes: ''
+          },
+          {
+            id: 'c_tut3',
+            title: 'المحاضرة 3: جلسة المذاكرة',
+            type: 'lecture',
+            date: null,
+            done: false,
+            template: 'scientific',
+            subtasks: [
+              { id: uid('st'), text: 'ابدأ جلسة مذاكرة من زر «⏱️» في القائمة الجانبية', done: false },
+              { id: uid('st'), text: 'اختر مهمة من هذه المادة وجرّب وضع بومودورو', done: false },
+              { id: uid('st'), text: 'احفظ الجلسة في السجل من نافذة الإنهاء', done: false }
+            ],
+            files: [],
+            notes: 'التقدم يُحفظ تلقائياً في متصفحك.'
+          }
+        ]
+      }
     ],
     assessments: [
-      { id: 'a1', subjectId: 's1', title: 'اختبار الرياضيات للمعلمين', template: 'exam', icon: '📝',
-        deadline: '2026-10-12', maxScore: 5, obtainedScore: null,
+      {
+        id: 'a_tut1',
+        subjectId: 's_tut',
+        title: 'مثال تقييم: اختبار تعريفي',
+        template: 'exam',
+        icon: '📝',
+        deadline: null,
+        maxScore: 10,
+        obtainedScore: null,
         stages: TEMPLATES.exam.stages.map(t => ({ text: t, done: false })),
-        notes: '', researchFile: null, linkedContentIds: ['c1'] }
+        notes: 'عدّل هذا التقييم أو احذفه بعد أن تجرّب.',
+        researchFile: null,
+        linkedContentIds: ['c_tut1']
+      },
+      {
+        id: 'a_tut2',
+        subjectId: 's_tut',
+        title: 'مثال تقييم: بحث تجريبي',
+        template: 'research',
+        icon: '📜',
+        deadline: null,
+        maxScore: 20,
+        obtainedScore: null,
+        stages: TEMPLATES.research.stages.map(t => ({ text: t, done: false })),
+        notes: 'جرّب من هنا كتابة الملف وربطه من الجهاز.',
+        researchFile: null,
+        linkedContentIds: ['c_tut2']
+      }
     ],
     studySessions: [],
     currentSession: null,
@@ -55,6 +125,7 @@ document.getElementById('themeToggle').addEventListener('click', () => {
 });
 
 let state = loadState();
+const IS_FIRST_VISIT = !localStorage.getItem(STORAGE_KEY);
 const openCards = new Set();
 const fileHandles = new Map();
 let saveFailed = false;

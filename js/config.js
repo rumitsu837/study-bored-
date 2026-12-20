@@ -1,7 +1,7 @@
 /* =========================================================
    ثوابت عامة
    ========================================================= */
-const STORAGE_KEY = 'study_board_v8';
+const STORAGE_KEY = 'study_board_v9';
 const THEME_KEY = 'study_board_theme';
 const FILE_API_SUPPORTED = typeof window.showOpenFilePicker === 'function';
 const ATTENDANCE_LIMIT = 25;
