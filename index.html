@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة الدراسة — إدارة المواد والمذاكرة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+<!-- CSS -->
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/subjects.css">
+<link rel="stylesheet" href="css/session.css">
+<link rel="stylesheet" href="css/calendar.css">
+<link rel="stylesheet" href="css/history.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="top-bar-inner">
+    <button class="icon-btn" id="drawerToggle" title="القائمة">☰</button>
+    <div class="brand">
+      <div class="brand-icon">✦</div>
+      <div class="brand-text">
+        <h2>لوحة الدراسة</h2>
+        <p>إدارة المواد والمذاكرة</p>
+      </div>
+    </div>
+    <div class="view-switcher">
+      <button class="view-btn active" data-view="subjects">📚 المواد</button>
+      <button class="view-btn" data-view="calendar">📅 التقويم</button>
+      <button class="view-btn" data-view="history">📊 السجل</button>
+    </div>
+    <div class="save-status" id="saveStatus" title="حالة الحفظ">
+      <span class="dot"></span>
+      <span class="txt">محفوظ</span>
+    </div>
+    <button class="icon-btn" id="manualSaveBtn" title="حفظ الآن">💾</button>
+    <button class="icon-btn" id="exportBtn" title="تصدير">⬇</button>
+    <button class="icon-btn" id="importBtn" title="استيراد">⬆</button>
+    <input type="file" id="importFile" accept=".json,.txt" hidden>
+    <button class="icon-btn" id="themeToggle" title="الوضع الليلي">🌙</button>
+  </div>
+</header>
+
+<main class="main" id="main"></main>
+
+<div class="fab-menu" id="fabMenu">
+  <button class="fab-item" data-fab-action="assessment"><span class="fab-item-icon">📝</span><span>إضافة تقييم</span></button>
+  <button class="fab-item" data-fab-action="content"><span class="fab-item-icon">📚</span><span>إضافة محتوى</span></button>
+  <button class="fab-item" data-fab-action="session"><span class="fab-item-icon">⏱️</span><span>جلسة مذاكرة</span></button>
+  <button class="fab-item" data-fab-action="history"><span class="fab-item-icon">📊</span><span>سجل الجلسات</span></button>
+</div>
+<button class="fab" id="fab" title="إضافة">+</button>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-header">
+    <h3>📚 المواد</h3>
+    <button class="drawer-close" id="drawerClose">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-add">
+    <button class="drawer-add-btn" id="addSubject">+ إضافة مادة جديدة</button>
+  </div>
+</aside>
+
+<div class="modal-overlay" id="modalOverlay"></div>
+
+<div class="focus-overlay" id="focusOverlay">
+  <div class="focus-topbar">
+    <button class="focus-exit-btn" id="focusExit" title="خروج">✕</button>
+    <div class="focus-session-time" id="focusSessionTime">—</div>
+    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+      <span class="focus-elapsed-badge" id="focusElapsedBadge">⏱️ 00:00 فعلي</span>
+      <div class="focus-task-progress-mini" id="focusTaskProgressMini">مهمة 1 من 1</div>
+    </div>
+  </div>
+  <div class="focus-main" id="focusMain">
+    <div class="focus-task-badge" id="focusTaskBadge">مهمة 1</div>
+    <div class="focus-timer" id="focusTimer">00:00</div>
+    <div class="focus-goal-box" id="focusGoalBox">
+      <div class="focus-goal-label">الهدف الحالي</div>
+      <div class="focus-goal-text" id="focusGoalText">—</div>
+      <div class="focus-goal-sub" id="focusGoalSub">—</div>
+      <div class="focus-goal-subtasks" id="focusGoalSubtasks"></div>
+    </div>
+    <div class="focus-progress-wrap">
+      <div class="focus-progress-labels">
+        <span id="focusProgressStart">البداية</span>
+        <span><b id="focusProgressPct">0%</b></span>
+        <span id="focusProgressEnd">النهاية</span>
+      </div>
+      <div class="focus-progress-track"><div class="focus-progress-segments" id="focusProgressSegments"></div></div>
+    </div>
+  </div>
+  <div class="focus-actions">
+    <button class="focus-action-btn done" id="focusBtnDone">✓ أنجزت المهمة</button>
+    <button class="focus-action-btn pause" id="focusBtnPause">⏸ إيقاف مؤقت</button>
+    <button class="focus-action-btn skip" id="focusBtnSkip">تخطي المهمة</button>
+  </div>
+</div>
+
+<div class="break-overlay" id="breakOverlay">
+  <div class="break-icon" id="breakIcon">☕</div>
+  <div class="break-title" id="breakTitle">خذ استراحة</div>
+  <div class="break-sub" id="breakSub">استرح قليلاً ثم عد للمهمة التالية</div>
+  <div class="break-timer" id="breakTimer">05:00</div>
+  <div class="break-actions">
+    <button class="break-btn primary" id="breakSkipBtn">تخطي الاستراحة</button>
+    <button class="break-btn" id="breakEndSessionBtn">إنهاء الجلسة</button>
+  </div>
+</div>
+
+<div class="ask-modal" id="askFinishModal">
+  <div class="ask-modal-content" id="askFinishContent"></div>
+</div>
+
+<div class="session-end-modal" id="sessionEndModal">
+  <div class="session-end-content" id="sessionEndContent"></div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- JS — الترتيب مهم! -->
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/state.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/drawer.js"></script>
+<script src="js/subjects.js"></script>
+<script src="js/content.js"></script>
+<script src="js/assessments.js"></script>
+<script src="js/session.js"></script>
+<script src="js/calendar.js"></script>
+<script src="js/history.js"></script>
+<script src="js/views.js"></script>
+<script src="js/fab.js"></script>
+<script src="js/importExport.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
